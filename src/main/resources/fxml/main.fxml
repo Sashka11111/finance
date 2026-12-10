@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sashka11111.finance.controller.MainController"
+            styleClass="app-root">
+
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <left>
+        <VBox spacing="8" prefWidth="235" styleClass="sidebar">
+            <padding>
+                <Insets top="28" right="18" bottom="24" left="18"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="brand-box">
+                <ImageView fitWidth="34" fitHeight="34" preserveRatio="true">
+                    <image>
+                        <Image url="@../icon.png"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="2">
+                    <Label text="Бухгалтерія" styleClass="brand-title"/>
+                    <Label text="Облік доходів і витрат" styleClass="brand-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Region prefHeight="18"/>
+
+            <ToggleButton fx:id="transactionsButton" text="Транзакції" toggleGroup="$navGroup"
+                          onAction="#showTransactions" maxWidth="Infinity" graphicTextGap="10" styleClass="nav-btn">
+                <graphic>
+                    <FontIcon iconLiteral="fth-list" iconSize="16"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="categoriesButton" text="Категорії" toggleGroup="$navGroup"
+                          onAction="#showCategories" maxWidth="Infinity" graphicTextGap="10" styleClass="nav-btn">
+                <graphic>
+                    <FontIcon iconLiteral="fth-tag" iconSize="16"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="accountsButton" text="Рахунки" toggleGroup="$navGroup"
+                          onAction="#showAccounts" maxWidth="Infinity" graphicTextGap="10" styleClass="nav-btn">
+                <graphic>
+                    <FontIcon iconLiteral="fth-credit-card" iconSize="16"/>
+                </graphic>
+            </ToggleButton>
+
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="content" styleClass="content-area"/>
+    </center>
+</BorderPane>
